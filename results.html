@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Результаты анкеты (Административный доступ)</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            padding: 25px; 
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        h1 {
+            color: #1a237e;
+            border-bottom: 2px solid #1a237e;
+            padding-bottom: 10px;
+        }
+        .controls {
+            margin: 20px 0;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .back-btn { background-color: #5c6bc0; color: white; }
+        .export-btn { background-color: #2e7d32; color: white; }
+        .clear-btn { background-color: #c62828; color: white; }
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 14px;
+            text-align: left;
+            font-size: 0.95em;
+        }
+        th {
+            background-color: #1a237e;
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #e8eaf6;
+        }
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #757575;
+            font-size: 1.1em;
+            background: white;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 Результаты анкеты обратной связи</h1>
+    <p style="color: #666;">Административная панель. Всего ответов: <span id="totalResponses">0</span></p>
+    
+    <div class="controls">
+        <button class="back-btn" onclick="location.href='index.html'">← Вернуться к анкете</button>
+        <button class="export-btn" onclick="exportToCSV()">📥 Экспорт в Excel (CSV)</button>
+        <button class="clear-btn" onclick="clearData()">🗑️ Очистить все данные</button>
+    </div>
+
+    <table id="resultsTable">
+        <thead>
+            <tr>
+                <th>Имя</th>
+                <th>Фамилия</th>
+                <th>Группа</th>
+                <th>Увлечения</th>
+                <th>Любимый предмет</th>
+                <th>Удовл. обучением</th>
+                <th>Качество преподавания</th>
+                <th>Пожелания институту</th>
+                <th>Цели на будущее</th>
+                <th>Замечания</th>
+                <th>Любимые снеки</th>
+                <th>Любимые напитки</th>
+                <th>Сладкий подарок</th>
+                <th>Дата и время</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Данные загружаются здесь -->
+        </tbody>
+    </table>
+    
+    <div id="emptyMessage" class="empty-message" style="display:none;">
+        Нет данных для отображения. Анкеты ещё не заполнялись.
+    </div>
+
+    <script>
+        function loadResults() {
+            const results = JSON.parse(localStorage.getItem('surveyResults') || '[]');
+            const tbody = document.querySelector('#resultsTable tbody');
+            const emptyMessage = document.getElementById('emptyMessage');
+            const totalSpan = document.getElementById('totalResponses');
+            
+            totalSpan.textContent = results.length;
+            
+            if (results.length === 0) {
+                tbody.innerHTML = '';
+                document.getElementById('resultsTable').style.display = 'none';
+                emptyMessage.style.display = 'block';
+                return;
+            }
+            
+            document.getElementById('resultsTable').style.display = 'table';
+            emptyMessage.style.display = 'none';
+            tbody.innerHTML = '';
+
+            results.forEach(person => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${person.firstName || ''}</td>
+                    <td>${person.lastName || ''}</td>
+                    <td>${person.group || ''}</td>
+                    <td>${person.hobby || ''}</td>
+                    <td>${person.favoriteSubject || ''}</td>
+                    <td>${getSatisfactionText(person.studySatisfaction)}</td>
+                    <td>${getSatisfactionText(person.teachingQuality)}</td>
+                    <td>${person.wishesFromInstitute || ''}</td>
+                    <td>${person.futureGoals || ''}</td>
+                    <td>${person.complaints || ''}</td>
+                    <td>${person.favoriteSnack || ''}</td>
+                    <td>${person.favoriteDrink || ''}</td>
+                    <td>${person.sweetGift || ''}</td>
+                    <td>${person.timestamp || ''}</td>
+                `;
+            });
+        }
+
+        function getSatisfactionText(value) {
+            const map = {
+                '5': 'Очень нравится/Да',
+                '4': 'Скорее нравится',
+                '3': 'Затрудняюсь',
+                '2': 'Скорее не нравится',
+                '1': 'Совсем не нравится/Нет'
+            };
+            return map[value] || value || '';
+        }
+
+        function clearData() {
+            if (confirm('Вы уверены, что хотите удалить ВСЕ результаты? Это действие необратимо.')) {
+                localStorage.removeItem('surveyResults');
+                loadResults();
+            }
+        }
+
+        function exportToCSV() {
+            const results = JSON.parse(localStorage.getItem('surveyResults') || '[]');
+            if (results.length === 0) {
+                alert('Нет данных для экспорта.');
+                return;
+            }
+
+            const headers = ['Имя', 'Фамилия', 'Группа', 'Увлечения', 'Любимый предмет', 'Удовлетворенность обучением', 
+                           'Качество преподавания', 'Пожелания институту', 'Цели на будущее', 'Замечания', 
+                           'Любимые снеки', 'Любимые напитки', 'Сладкий подарок', 'Дата и время'];
+            
+            const csvRows = [headers.join(';')];
+
+            for (const row of results) {
+                const values = [
+                    `"${row.firstName || ''}"`,
+                    `"${row.lastName || ''}"`,
+                    `"${row.group || ''}"`,
+                    `"${row.hobby || ''}"`,
+                    `"${row.favoriteSubject || ''}"`,
+                    `"${getSatisfactionText(row.studySatisfaction)}"`,
+                    `"${getSatisfactionText(row.teachingQuality)}"`,
+                    `"${row.wishesFromInstitute || ''}"`,
+                    `"${row.futureGoals || ''}"`,
+                    `"${row.complaints || ''}"`,
+                    `"${row.favoriteSnack || ''}"`,
+                    `"${row.favoriteDrink || ''}"`,
+                    `"${row.sweetGift || ''}"`,
+                    `"${row.timestamp || ''}"`
+                ];
+                csvRows.push(values.join(';'));
+            }
+
+            const csvString = csvRows.join('\n');
+            const blob = new Blob(['\uFEFF' + csvString], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `анкета_студентов_${new Date().toISOString().slice(0,10)}.csv`;
+            link.click();
+        }
+
+        loadResults();
+    </script>
+</body>
+</html>

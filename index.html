@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анкета обратной связи для студентов</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            color: #2d3436;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 45px;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.07);
+            border-top: 8px solid #1a237e;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        .header h1 {
+            color: #1a237e;
+            margin-bottom: 8px;
+            font-size: 2.2em;
+            font-weight: 700;
+        }
+        .header p {
+            color: #546e7a;
+            font-size: 1.1em;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        .form-group {
+            margin-bottom: 28px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #263238;
+            font-size: 1.05em;
+        }
+        .required::after {
+            content: " *";
+            color: #d32f2f;
+        }
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: #fafafa;
+        }
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #1a237e;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1);
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .radio-item, .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        .radio-item input, .checkbox-item input {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(to right, #1a237e, #283593);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 40px;
+            letter-spacing: 0.5px;
+        }
+        .submit-btn:hover {
+            background: linear-gradient(to right, #0d155e, #1a237e);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(26, 35, 126, 0.25);
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 35px;
+            color: #78909c;
+            font-size: 0.9em;
+            border-top: 1px solid #eceff1;
+            padding-top: 20px;
+            line-height: 1.5;
+        }
+        .admin-link {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .admin-link a {
+            color: #3949ab;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            padding: 8px 16px;
+            border: 1px solid #3949ab;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .admin-link a:hover {
+            background-color: #3949ab;
+            color: white;
+        }
+        .section-title {
+            font-size: 1.3em;
+            color: #1a237e;
+            margin: 35px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8eaf6;
+        }
+        .optional {
+            font-weight: normal;
+            color: #757575;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Анкета обратной связи для студентов</h1>
+            <p>Уважаемые студенты! Данный опрос проводится с целью улучшения образовательной среды и внеучебной деятельности института. Ваши ответы помогут лучше понимать потребности и предпочтения студенческого сообщества.</p>
+            <p><strong>Все данные анонимны и будут использованы в обобщённом виде.</strong></p>
+        </div>
+
+        <form id="surveyForm">
+            <div class="section-title">1. Основная информация</div>
+            
+            <div class="form-group">
+                <label for="firstName" class="required">Имя</label>
+                <input type="text" id="firstName" name="firstName" required placeholder="Иван">
+            </div>
+
+            <div class="form-group">
+                <label for="lastName" class="required">Фамилия</label>
+                <input type="text" id="lastName" name="lastName" required placeholder="Иванов">
+            </div>
+
+            <div class="form-group">
+                <label for="group">Учебная группа <span class="optional">(необязательно)</span></label>
+                <input type="text" id="group" name="group" placeholder="Например: ЭКО-101">
+            </div>
+
+            <div class="section-title">2. Учебная деятельность и интересы</div>
+
+            <div class="form-group">
+                <label for="hobby">Внеучебные увлечения и хобби</label>
+                <textarea id="hobby" name="hobby" placeholder="Опишите кратко свои интересы вне учёбы (спорт, творчество, волонтёрство, видеоигры, чтение и т.д.)"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="favoriteSubject">Наиболее интересная для вас учебная дисциплина в текущем семестре</label>
+                <input type="text" id="favoriteSubject" name="favoriteSubject" placeholder="Например: Макроэкономика, История, Программирование">
+            </div>
+
+            <div class="form-group">
+                <label>Насколько вам нравится обучаться в нашем институте?</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="studySatisfaction" value="5"> Очень нравится</label>
+                    <label class="radio-item"><input type="radio" name="studySatisfaction" value="4"> Скорее нравится</label>
+                    <label class="radio-item"><input type="radio" name="studySatisfaction" value="3"> Затрудняюсь ответить</label>
+                    <label class="radio-item"><input type="radio" name="studySatisfaction" value="2"> Скорее не нравится</label>
+                    <label class="radio-item"><input type="radio" name="studySatisfaction" value="1"> Совершенно не нравится</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Устраивает ли вас качество преподавания?</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="teachingQuality" value="5"> Полностью устраивает</label>
+                    <label class="radio-item"><input type="radio" name="teachingQuality" value="4"> В основном устраивает</label>
+                    <label class="radio-item"><input type="radio" name="teachingQuality" value="3"> Частично устраивает</label>
+                    <label class="radio-item"><input type="radio" name="teachingQuality" value="2"> Скорее не устраивает</label>
+                    <label class="radio-item"><input type="radio" name="teachingQuality" value="1"> Совершенно не устраивает</label>
+                </div>
+            </div>
+
+            <div class="section-title">3. Пожелания и ожидания</div>
+
+            <div class="form-group">
+                <label for="wishesFromInstitute">Что бы вы хотели получить от института помимо основной учебной программы?</label>
+                <textarea id="wishesFromInstitute" name="wishesFromInstitute" placeholder="Например: дополнительные курсы, спортивные секции, культурные мероприятия, помощь в трудоустройстве, современное оборудование и т.д."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="futureGoals">Ваши основные ожидания от будущего после окончания института</label>
+                <textarea id="futureGoals" name="futureGoals" placeholder="Опишите кратко свои карьерные или жизненные цели, связанные с образованием"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="complaints">Есть ли у вас конкретные предложения или замечания по организации учебного процесса?</label>
+                <textarea id="complaints" name="complaints" placeholder="Если есть конструктивные предложения или проблемы, которые стоит рассмотреть, опишите их здесь"></textarea>
+            </div>
+
+            <div class="section-title">4. Бытовые предпочтения (для планирования мероприятий)</div>
+
+            <div class="form-group">
+                <label for="favoriteSnack">Предпочитаемые снеки для кофе-брейков</label>
+                <input type="text" id="favoriteSnack" name="favoriteSnack" placeholder="Например: печенье, фрукты, чипсы, орешки, шоколадные батончики">
+            </div>
+
+            <div class="form-group">
+                <label for="favoriteDrink">Предпочитаемые напитки</label>
+                <input type="text" id="favoriteDrink" name="favoriteDrink" placeholder="Например: кофе, чай, вода, сок, молочные коктейли">
+            </div>
+
+            <div class="form-group">
+                <label for="sweetGift">Какой сладкий подарок вам был бы наиболее приятен?</label>
+                <input type="text" id="sweetGift" name="sweetGift" placeholder="Например: шоколад Alpen Gold, набор конфет, эклеры, мармелад">
+            </div>
+
+            <button type="submit" class="submit-btn">Отправить анкету</button>
+        </form>
+
+        <p class="footer-note">
+            Благодарим за участие! Ваши ответы помогут сделать обучение и студенческую жизнь более комфортными и продуктивными.<br>
+            <em>Анкета является внутренним документом института и будет обработана в течение 10 рабочих дней.</em>
+        </p>
+
+        <div class="admin-link">
+            <a href="results.html">Перейти к просмотру результатов (администратор)</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('surveyForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            data.timestamp = new Date().toLocaleString('ru-RU');
+
+            let allResults = JSON.parse(localStorage.getItem('surveyResults') || '[]');
+            allResults.push(data);
+            localStorage.setItem('surveyResults', JSON.stringify(allResults));
+
+            alert('Благодарим за заполнение анкеты, ' + data.firstName + '! Ваши ответы успешно сохранены.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
